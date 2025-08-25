@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Weekly To-Do List</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <label for="day">Select Day:</label>
+    <select id="day">
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+      <option>Friday</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
+
+    <div id="taskLists"></div>
+  </main>
+
+  <script>
+    const taskData = {
+      Monday: ["Morning exercise", "Team meeting", "Project work"],
+      Tuesday: ["Grocery shopping", "Read a book", "Workout"],
+      Wednesday: ["Client call", "Coding practice", "Dinner with family"],
+      Thursday: ["Yoga session", "Write blog", "Study"],
+      Friday: ["Office tasks", "Plan weekend", "Movie night"],
+      Saturday: ["Clean house", "Visit friend", "Relax"],
+      Sunday: ["Family outing", "Meal prep", "Watch series"]
+    };
+
+    function renderTasks() {
+      const container = document.getElementById("taskLists");
+      container.innerHTML = "";
+      for (let day in taskData) {
+        let div = document.createElement("div");
+        div.className = "daySection";
+        div.innerHTML = `<h2>${day}</h2>`;
+        let ul = document.createElement("ul");
+
+        taskData[day].forEach((task, index) => {
+          let li = document.createElement("li");
+          li.textContent = task;
+          let delBtn = document.createElement("button");
+          delBtn.textContent = "❌";
+          delBtn.onclick = () => { taskData[day].splice(index, 1); renderTasks(); };
+          li.appendChild(delBtn);
+          ul.appendChild(li);
+        });
+
+        div.appendChild(ul);
+        container.appendChild(div);
+      }
+    }
+
+    function addTask() {
+      let day = document.getElementById("day").value;
+      let task = document.getElementById("taskInput").value;
+      if (task.trim()) {
+        taskData[day].push(task);
+        document.getElementById("taskInput").value = "";
+        renderTasks();
+      }
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
